@@ -73,7 +73,7 @@ To deploy on Vercel, deploy the folder as is: static files, plus `api/` as funct
 | `lib/llm.js` | OpenAI-compatible client with a model fallback chain and a short 429 retry |
 | `api/extract.js` | photo or pasted text to rows |
 | `api/explain.js` | rows to verdicts plus a checked explanation |
-| `index.html`, `app.js`, `style.css` | the web app (no build step) |
+| `index.html`, `assets/app.js`, `style.css` | the web app (no build step) |
 | `samples/` | three made-up reports, clearly marked as samples |
 
 ## Limits

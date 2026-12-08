@@ -1,6 +1,6 @@
-import { matchTest, analyse } from "./lib/engine.js";
-import { ALL, BY_ID } from "./lib/catalog.js";
-import { SAMPLES } from "./samples/samples.js";
+import { matchTest, analyse } from "../lib/engine.js";
+import { ALL, BY_ID } from "../lib/catalog.js";
+import { SAMPLES } from "../samples/samples.js";
 
 const $ = (s) => document.querySelector(s);
 const state = { rows: [], sex: "", age: "", pregnant: false, lang: localStorage.getItem("lw:lang") || "en", last: null };
