@@ -43,7 +43,8 @@ h2 { font-size: 1.4rem; margin: 6px 0; }
 
 .ctx { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 6px 0 14px; }
 .ctx label { display: grid; gap: 4px; font-size: .85rem; color: var(--mute); }
-.ctx label.check { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; }
+.ctx label.check { display: flex; flex-direction: row; align-items: center; gap: 6px; padding-bottom: 8px; }
+.ctx label.check input { width: auto; }
 select, input { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); min-width: 0; }
 .ctx input { width: 90px; }
 .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
@@ -107,7 +108,13 @@ table.confirm { border-collapse: collapse; width: 100%; font-size: .93rem; }
 @media (max-width: 640px) {
   .start-grid { grid-template-columns: 1fr; }
   .lang span { display: none; }
-  .confirm th:nth-child(4), .confirm td:nth-child(4) { display: none; }
+  .confirm thead { display: none; }
+  .confirm tr { display: grid; grid-template-columns: 1.1fr .8fr 1fr auto; gap: 6px; padding: 10px 8px; border-bottom: 1px solid var(--grey-soft); }
+  .confirm td { padding: 0; border: 0; }
+  .confirm td:first-child { grid-column: 1 / 4; }
+  .confirm td:first-child select { max-width: none; width: 100%; }
+  .confirm td:last-child { grid-column: 4; grid-row: 1; }
+  .table-wrap { overflow: visible; }
 }
 @media print {
   .top, .actions, .foot, #error { display: none !important; }

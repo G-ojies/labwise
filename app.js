@@ -159,13 +159,14 @@ function renderConfirm() {
     sel.addEventListener("change", () => { row.id = sel.value; if (!row.name) row.name = BY_ID[sel.value]?.name ?? ""; flagRow(); });
     const printed = document.createElement("small");
     printed.className = "printed";
-    printed.textContent = row.name && (!row.id || BY_ID[row.id]?.name !== row.name) ? `On paper: ${row.name}` : "";
+    printed.textContent = row.name && (!row.id || BY_ID[row.id]?.name.toLowerCase() !== row.name.toLowerCase()) ? `On paper: ${row.name}` : "";
     tdTest.append(sel, printed);
     const cell = (key, label, width) => {
       const td = document.createElement("td");
       const inp = document.createElement("input");
       inp.value = row[key] ?? "";
       inp.setAttribute("aria-label", label);
+      inp.placeholder = label;
       if (width) inp.size = width;
       inp.addEventListener("input", () => { row[key] = inp.value; flagRow(); });
       td.append(inp);
