@@ -1,0 +1,6 @@
+private/
+test/
+scripts/
+server.js
+.env*
+node_modules/
