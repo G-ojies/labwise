@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labwise: understand your lab result</title>
+<meta name="description" content="Photograph a lab result and get it explained in plain English or Pidgin. Rules decide what is out of range; AI only explains.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"> Labwise</a>
+    <div class="lang" role="group" aria-label="Explanation language">
+      <span>Explain in</span>
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="pcm" aria-pressed="false">Pidgin</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="step-start" class="step">
+    <h1>What does my lab result mean?</h1>
+    <p class="lead">Take a photo of your result. Labwise reads it, checks every value against reference ranges, and explains it in plain English or Pidgin.</p>
+
+    <div class="start-grid">
+      <label class="big-btn primary">
+        <input type="file" accept="image/*" capture="environment" id="camera" hidden>
+        <span class="ico" aria-hidden="true">📷</span> Take a photo
+      </label>
+      <label class="big-btn">
+        <input type="file" accept="image/*" id="upload" hidden>
+        <span class="ico" aria-hidden="true">🖼️</span> Upload a photo
+      </label>
+      <button type="button" class="big-btn" id="type-in"><span class="ico" aria-hidden="true">⌨️</span> Type it in</button>
+    </div>
+
+    <div class="samples">
+      <span>No result to hand? Try a sample:</span>
+      <button type="button" data-sample="fbc">Tired, with fever (blood count + malaria)</button>
+      <button type="button" data-sample="typhoid">"I have typhoid" (Widal)</button>
+      <button type="button" data-sample="chem">Sugar and kidney check</button>
+    </div>
+
+    <ul class="promises">
+      <li><b>Rules decide, AI explains.</b> Whether a value is low, high or urgent is decided by checked code, never by the AI.</li>
+      <li><b>You check what it read.</b> Photos can be misread, so you confirm every value before anything is explained.</li>
+      <li><b>Private.</b> Your photo is read once and not stored. Names and lab numbers are never read. HIV and hepatitis results never go to the AI.</li>
+    </ul>
+  </section>
+
+  <section id="step-reading" class="step" hidden>
+    <div class="reading">
+      <img id="preview" alt="Your photo">
+      <p><span class="spinner" aria-hidden="true"></span> Reading your result. This takes about 10 to 20 seconds.</p>
+    </div>
+  </section>
+
+  <section id="step-confirm" class="step" hidden>
+    <h2>Check what we read</h2>
+    <p class="lead small">Compare each line with your paper and fix anything that is wrong. Wrong numbers give wrong answers.</p>
+    <div class="ctx">
+      <label>Sex
+        <select id="sex"><option value="">Not given</option><option value="f">Female</option><option value="m">Male</option></select>
+      </label>
+      <label>Age <input id="age" type="number" min="0" max="120" inputmode="numeric" placeholder="years"></label>
+      <label class="check"><input id="pregnant" type="checkbox"> Pregnant</label>
+    </div>
+    <div class="table-wrap">
+      <table class="confirm">
+        <thead><tr><th>Test</th><th>Result</th><th>Unit</th><th>Range on paper</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <button type="button" class="link" id="add-row">+ Add a line</button>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="back">Start again</button>
+      <button type="button" class="btn primary" id="explain">Explain my results</button>
+    </div>
+  </section>
+
+  <section id="step-explaining" class="step" hidden>
+    <p class="center"><span class="spinner" aria-hidden="true"></span> Checking each value and writing your explanation…</p>
+  </section>
+
+  <section id="step-result" class="step" hidden>
+    <div id="banner" class="banner"></div>
+    <p id="summary" class="summary"></p>
+    <div id="cards"></div>
+    <div id="questions-box" class="box" hidden>
+      <h3>Questions to ask your doctor</h3>
+      <ul id="questions"></ul>
+    </div>
+    <div class="box muted">
+      <h3>What Labwise cannot do</h3>
+      <p>It cannot diagnose you or tell you which medicine to take. One result is a snapshot: doctors look at symptoms, examination and trends together. If you feel very unwell, go to a hospital whatever these results say.</p>
+    </div>
+    <p id="meta" class="meta"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="edit">Edit values</button>
+      <button type="button" class="btn ghost" id="print">Print or save</button>
+      <button type="button" class="btn primary" id="again">Check another result</button>
+    </div>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+</main>
+
+<footer class="wrap foot">
+  <p>Labwise is a learning tool, not a doctor. Ranges are typical adult values; your lab's own range is used when it can be read. Emergency in Nigeria: call 112.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

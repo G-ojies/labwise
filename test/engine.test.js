@@ -39,6 +39,9 @@ test("bare words depend on the section", () => {
   assert.equal(matchTest("Glucose", "Chemistry"), "rbs");
   assert.equal(matchTest("Blood", "URINE DIPSTICK"), "u_bld");
   assert.equal(matchTest("Nitrite"), "u_nit");
+  assert.equal(matchTest("Leukocytes", "URINALYSIS"), "u_leu");
+  assert.equal(matchTest("Leukocytes", "Full Blood Count"), "wbc");
+  assert.equal(matchTest("WBC"), "wbc");
 });
 
 test("numbers parse", () => {
@@ -173,4 +176,10 @@ test("overall level", () => {
   assert.equal(overallLevel([{ status: "normal" }, { status: "negative" }]), "clear");
   assert.equal(overallLevel([{ status: "high" }]), "routine");
   assert.equal(overallLevel([{ status: "reactive" }]), "soon");
+});
+
+test("repeated tests get unique keys and names", () => {
+  const { items } = analyse([{ name: "S. Typhi O", value: "1:160" }, { name: "S. Typhi H", value: "1:80" }, { name: "Hb", value: "13", unit: "g/dL" }]);
+  assert.deepEqual(items.map((i) => i.key), ["widal_1", "widal_2", "hb"]);
+  assert.equal(items[0].name, "Widal test: S. Typhi O");
 });
